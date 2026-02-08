@@ -3,9 +3,9 @@ Contributors: ufukart
 Donate link: https://www.paypal.com/donate/?business=53EHQKQ3T87J8&no_recurring=0&currency_code=USD
 Tags: schedule, missed schedule, trigger, missed scheduled post, cron
 Requires at least: 5.0
-Tested up to: 6.9
+Tested up to: 6.9.1
 Requires PHP: 5.6
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -220,8 +220,19 @@ For support, feature requests, or bug reports, please visit the [WordPress.org s
 
 == Changelog ==
 
+= 1.0.6 =
+* **Fixed: Failsafe cron mechanism now uses recurring events instead of single events
+* **Fixed: SQL query now orders posts by date to publish oldest first
+* **Fixed: XSS vulnerabilities with proper escaping functions
+* **Fixed: CSRF security with proper nonce verification failure handling
+* **Fixed: Error handling for failed post publishing with error logging
+* **Fixed: Type safety with explicit integer casting
+* **Improved: Added error logging for debugging
+* **Improved: User feedback after saving settings
+* **Improved: Admin UI now shows next scheduled run time
+* **Improved: Better form layout using WordPress standards
+
 = 1.0.5 - Major Security & Performance Update =
-**Released: [Date]**
 
 ### 🔒 Security Enhancements
 * **Fixed critical SQL injection vulnerability** using `$wpdb->prepare()` for all database queries
@@ -265,14 +276,12 @@ For support, feature requests, or bug reports, please visit the [WordPress.org s
 * **Better logging** for debugging purposes
 
 = 1.0.4 =
-**Released: [Date]**
 
 * **Added:** Quick Settings link on the plugins page for easy access
 * **Added:** Donate link to support continued development
 * **Improved:** Plugin action links organization
 
 = 1.0.3 =
-**Released: [Date]**
 
 * **Compatibility:** Fully tested and compatible with PHP 5.6 through PHP 8.2
 * **Improved:** Code optimization for better PHP 8.x compatibility
@@ -280,20 +289,17 @@ For support, feature requests, or bug reports, please visit the [WordPress.org s
 * **Fixed:** Deprecated function warnings in PHP 8.x
 
 = 1.0.2 =
-**Released: [Date]**
 
 * **Fixed:** Critical bug causing "Undefined Index" warning in some configurations
 * **Improved:** Error handling for edge cases
 
 = 1.0.1 =
-**Released: [Date]**
 
 * **Changed:** Removed plugin menu from WordPress Toolbar for cleaner interface
 * **Changed:** Moved settings menu under WordPress Settings section
 * **Improved:** Better menu organization and accessibility
 
 = 1.0 - Initial Release =
-**Released: [Date]**
 
 * 🎉 **First public release**
 * ✅ Automatic detection of missed scheduled posts

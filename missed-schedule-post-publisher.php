@@ -3,7 +3,7 @@
  * Plugin Name: Missed Schedule Post Publisher
  * Description: Publishes missed scheduled posts automatically.
  * Plugin URI: https://www.zumbo.net/missed-schedule-post-publisher-wordpress-plugin/
- * Version: 1.0.5
+ * Version: 1.0.6
  * Author: UfukArt
  * Author URI: https://www.zumbo.net
  * Text Domain: missed-schedule-post-publisher
@@ -76,7 +76,11 @@ final class Missed_Schedule_Post_Publisher {
 
     public function failsafe_cron() {
         if (!wp_next_scheduled(self::CRON_HOOK)) {
-            wp_schedule_single_event(time() + 30, self::CRON_HOOK);
+            wp_schedule_event(
+                time() + 30,
+                self::CRON_INTERVAL_KEY,
+                self::CRON_HOOK
+            );
         }
     }
 
@@ -94,16 +98,21 @@ final class Missed_Schedule_Post_Publisher {
              FROM {$wpdb->posts}
              WHERE post_status = 'future'
              AND post_date_gmt <= %s
-             AND post_type IN ('post','page')",
+             AND post_type IN ('post','page')
+             ORDER BY post_date_gmt ASC",
             $now
         ));
 
         if (!empty($post_ids)) {
             foreach ($post_ids as $post_id) {
-                wp_update_post([
+                $result = wp_update_post([
                     'ID'          => (int) $post_id,
-                    'post_status'=> 'publish',
+                    'post_status' => 'publish',
                 ], true);
+
+                if (is_wp_error($result)) {
+                    error_log('MSPP: Failed to publish post ' . $post_id . ' - ' . $result->get_error_message());
+                }
             }
         }
 
@@ -135,28 +144,46 @@ final class Missed_Schedule_Post_Publisher {
 
         $interval = (int) get_option(self::OPTION_EXECUTE_TIME, self::DEFAULT_INTERVAL);
         $last_run = (int) get_option(self::OPTION_LAST_EXECUTE, time());
+        $next_run = wp_next_scheduled(self::CRON_HOOK);
         ?>
         <div class="wrap">
-            <h1>Missed Schedule Post Publisher</h1>
+            <h1><?php esc_html_e('Missed Schedule Post Publisher', 'missed-schedule-post-publisher'); ?></h1>
 
             <p>
                 <?php printf(
-                    __('Runs every %d minutes. Last run (GMT): %s', 'missed-schedule-post-publisher'),
+                    esc_html__('Runs every %d minutes. Last run (GMT): %s', 'missed-schedule-post-publisher'),
                     $interval,
                     gmdate('Y-m-d H:i:s', $last_run)
                 ); ?>
             </p>
 
+            <?php if ($next_run): ?>
+            <p>
+                <?php printf(
+                    esc_html__('Next scheduled run (GMT): %s', 'missed-schedule-post-publisher'),
+                    gmdate('Y-m-d H:i:s', $next_run)
+                ); ?>
+            </p>
+            <?php endif; ?>
+
             <form method="post">
                 <?php wp_nonce_field('mspp_settings_update', 'mspp_nonce'); ?>
                 <input type="hidden" name="action" value="update">
 
-                <label>
-                    <?php esc_html_e('Run interval', 'missed-schedule-post-publisher'); ?>
-                    <select name="mspp_execute_time">
-                        <?php $this->render_interval_options($interval); ?>
-                    </select>
-                </label>
+                <table class="form-table">
+                    <tr>
+                        <th scope="row">
+                            <label for="mspp_execute_time">
+                                <?php esc_html_e('Run interval', 'missed-schedule-post-publisher'); ?>
+                            </label>
+                        </th>
+                        <td>
+                            <select name="mspp_execute_time" id="mspp_execute_time">
+                                <?php $this->render_interval_options($interval); ?>
+                            </select>
+                        </td>
+                    </tr>
+                </table>
 
                 <?php submit_button(__('Save Settings', 'missed-schedule-post-publisher')); ?>
             </form>
@@ -170,10 +197,10 @@ final class Missed_Schedule_Post_Publisher {
         foreach ($options as $value) {
             printf(
                 '<option value="%d" %s>%d %s</option>',
-                $value,
+                (int) $value,
                 selected($value, $selected, false),
-                $value,
-                __('Minutes', 'missed-schedule-post-publisher')
+                (int) $value,
+                esc_html__('Minutes', 'missed-schedule-post-publisher')
             );
         }
     }
@@ -183,7 +210,7 @@ final class Missed_Schedule_Post_Publisher {
             !isset($_POST['mspp_nonce']) ||
             !wp_verify_nonce($_POST['mspp_nonce'], 'mspp_settings_update')
         ) {
-            return;
+            wp_die(__('Security check failed', 'missed-schedule-post-publisher'));
         }
 
         $interval = isset($_POST['mspp_execute_time'])
@@ -198,6 +225,14 @@ final class Missed_Schedule_Post_Publisher {
             self::CRON_INTERVAL_KEY,
             self::CRON_HOOK
         );
+
+        add_settings_error(
+            'mspp_messages',
+            'mspp_message',
+            __('Settings saved successfully', 'missed-schedule-post-publisher'),
+            'updated'
+        );
+        settings_errors('mspp_messages');
     }
 }
 

@@ -3,7 +3,7 @@
  * Plugin Name: Missed Schedule Post Publisher
  * Description: Publishes missed scheduled posts automatically.
  * Plugin URI: https://www.zumbo.net/missed-schedule-post-publisher-wordpress-plugin/
- * Version: 2.1
+ * Version: 2.2
  * Author: UfukArt
  * Author URI: https://www.zumbo.net
  * Text Domain: missed-schedule-post-publisher
@@ -13,7 +13,10 @@
 
 namespace MissedSchedulePostPublisher;
 
-defined('ABSPATH') || exit;
+if (!defined('ABSPATH')) {
+    define('ABSPATH', __DIR__);
+}
+
 
 final class Missed_Schedule_Post_Publisher {
 
@@ -191,11 +194,6 @@ final class Missed_Schedule_Post_Publisher {
         ?>
         <div class="wrap">
             <h1><?php esc_html_e('Missed Schedule Post Publisher Settings', 'missed-schedule-post-publisher'); ?></h1>
-				<?php if ( defined('DISABLE_WP_CRON') && DISABLE_WP_CRON ) {
-					echo '<div class="notice notice-warning"><p>';
-					esc_html_e("The site's WP-Cron is disabled. For the plugin to function correctly, you need to periodically run wp-cron.php using your system's cron job.", 'missed-schedule-post-publisher');
-					echo '</p></div>';
-				} ?>
             <div class="card" style="max-width: 600px; padding: 20px; margin-top: 20px;">
                 <p>
                     <strong><?php esc_html_e('Current Status:', 'missed-schedule-post-publisher'); ?></strong>

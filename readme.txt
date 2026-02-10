@@ -5,11 +5,11 @@ Tags: schedule, missed schedule, trigger, missed scheduled post, cron
 Requires at least: 5.3
 Tested up to: 6.9.1
 Requires PHP: 7.0
-Stable tag: 2.1
+Stable tag: 2.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-🎯 Never miss scheduled posts again! Automatically detects and publishes missed scheduled posts on time, every time - perfect for low-traffic websites.
+🎯 Never miss scheduled posts again! Automatically publishes missed scheduled posts on time, every time. Zero bloat, single purpose, reliable.
 
 == Description ==
 
@@ -18,6 +18,8 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Have you ever scheduled a post in WordPress, only to find it still sitting in "Missed Schedule" status hours or days later? You're not alone! This frustrating issue affects thousands of WordPress sites, especially those with low traffic.
 
 Missed Schedule Post Publisher is the ultimate solution to WordPress's unreliable scheduling system. Install it once, configure your preferred check interval, and never worry about missed posts again!
+
+**Single Purpose, Zero Bloat** - This plugin does ONE thing and does it exceptionally well: publish your missed scheduled posts reliably. No unnecessary features, no dashboard clutter, no performance overhead. Just a focused, efficient solution to a specific WordPress problem.
 
 ### 🔴 The Problem: WordPress's Scheduling Flaw
 
@@ -38,6 +40,12 @@ Missed Schedule Post Publisher runs automatically at your chosen interval, check
 
 ## 🌟 Key Features
 
+### 🎯 Single-Purpose Excellence
+Does ONE thing perfectly: publishes missed scheduled posts. No feature creep, no unnecessary complexity. Just the solution you need, executed flawlessly.
+
+### 🚫 Absolutely Zero Bloat
+No admin dashboard widgets, no unnecessary settings pages, no hidden features you'll never use. Clean, minimal, and efficient—exactly as a plugin should be.
+
 ### ⏰ Automatic Missed Post Detection
 Continuously monitors your scheduled posts and instantly detects any that have missed their publication time. No more manually checking your posts list!
 
@@ -51,7 +59,7 @@ Once configured, the plugin works silently in the background. Your posts will be
 Specifically designed for blogs, personal websites, and business sites that don't receive constant visitor traffic. Ensures your content strategy stays on track.
 
 ### ⚡ Lightweight & Efficient
-Uses minimal server resources with optimized database queries. Won't impact your site's performance, speed, or analytics data.
+Ultra-lean codebase with optimized database queries. Zero bloat means zero impact on your site's performance, speed, or analytics data. No extra JavaScript, no unnecessary CSS, no wasted resources.
 
 ### 🔒 Enterprise-Grade Security
 Built with WordPress best practices, including proper sanitization, nonce verification, and capability checks. Your site stays secure.
@@ -146,6 +154,10 @@ You have complete control! Choose from check intervals of 5, 10, 15, 20, 30, or 
 
 No! The plugin is extremely lightweight and only performs a quick database query at your chosen interval. It's optimized for minimal resource usage and won't affect your site's loading speed or performance. Your visitors won't notice any difference.
 
+= 🎯 Why is this plugin so focused on just one feature? =
+
+Because it should be! Too many plugins try to do everything and end up doing nothing well. We believe in the UNIX philosophy: do one thing and do it perfectly. This plugin publishes missed scheduled posts—nothing more, nothing less. No bloated dashboards, no unnecessary features, no complexity. Just a reliable solution that works every time. If you need other features, install other focused plugins. This keeps your WordPress installation lean, fast, and maintainable.
+
 = 📊 Does it affect my site analytics? =
 
 Not at all. The plugin works in the background and doesn't generate additional page views or affect your analytics data. Your traffic statistics remain accurate.
@@ -220,6 +232,18 @@ For support, feature requests, or bug reports, please visit the [WordPress.org s
 ---
 
 == Changelog ==
+
+= 2.2 =
+
+🔧 Improvements
+Fixed plugin activation and deactivation logic to fully comply with WordPress standards.
+Moved register_activation_hook and register_deactivation_hook outside the constructor and bound them using static class methods for deterministic behavior.
+Ensured default plugin options are created on activation, even if the admin page is never visited.
+Improved cron scheduling reliability by preventing duplicate or missing cron events.
+
+🧹 Cleanup
+Plugin options are now cleanly removed on deactivation, leaving no residual data in the database.
+Improved cron cleanup to ensure no orphaned scheduled events remain after deactivation.
 
 = 2.1 =
 🔒 Security

@@ -3,7 +3,7 @@ Contributors: ufukart
 Donate link: https://github.com/sponsors/ufukart
 Tags: schedule, missed schedule, trigger, missed scheduled post, cron
 Requires at least: 5.3
-Tested up to: 7.2
+Tested up to: 7.1.4
 Requires PHP: 7.0
 Stable tag: 2.4
 License: GPLv2 or later
@@ -230,7 +230,7 @@ Try these troubleshooting steps:
 
 = 🔐 Is this plugin secure? =
 
-Yes! All releases checked for major security improvements:
+Yes! Version 1.0.5 includes major security improvements:
 * Proper input sanitization and validation
 * Nonce verification for all admin actions
 * SQL injection protection using `$wpdb->prepare()`

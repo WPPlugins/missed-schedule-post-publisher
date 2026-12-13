@@ -3,9 +3,9 @@ Contributors: ufukart
 Donate link: https://github.com/sponsors/ufukart
 Tags: schedule, missed schedule, trigger, missed scheduled post, cron
 Requires at least: 5.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 2.3
+Stable tag: 2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,7 +230,7 @@ Try these troubleshooting steps:
 
 = 🔐 Is this plugin secure? =
 
-Yes! Version 1.0.5 includes major security improvements:
+Yes! All releases checked for major security improvements:
 * Proper input sanitization and validation
 * Nonce verification for all admin actions
 * SQL injection protection using `$wpdb->prepare()`
@@ -261,6 +261,12 @@ For support, feature requests, or bug reports, please visit the [WordPress.org s
 ---
 
 == Changelog ==
+
+= 2.4 =
+* Performance: Optimized page-visit execution by deferring publication tasks to the `shutdown` hook, preventing page load delays for frontend visitors.
+* Reliability: Extended the transient lock duration to 300 seconds to safely handle large post publishing queues and prevent race conditions.
+* Security & Cleanup: Refactored admin settings logic to remove redundant nonce checks and improve code maintainability.
+* Compatibility: Verified compatibility with PHP 8.5 and the latest WordPress core releases.
 
 = 2.3 - Critical Reliability Update 🚀 =
 
